@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     .brand {
       display: flex;
@@ -15,6 +16,12 @@
         font-size: 45px;
       }
     }
+
+    #qrcode {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
   </style>
 </head>
 <body>
@@ -22,6 +29,18 @@
     <img src="th.jpg" height="50">
     <span>주민등록증 모바일 확인서비스</span>
   </div>
-  
+
+  <!-- QR 코드가 표시될 위치 -->
+  <div id="qrcode"></div>
+
+  <!-- QR 생성 라이브러리 및 실행 코드 -->
+  <script src="https://cloudflare.com"></script>
+  <script>
+    new QRCode(document.getElementById("qrcode"), {
+      text: "https://github.io",
+      width: 200,
+      height: 200
+    });
+  </script>
 </body>
 </html>
